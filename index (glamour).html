@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Glamour Nails & Spa — Dallas, TX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ── LIGHT THEME VARIABLES ── */
+:root {
+  --pink:        #ec4899;
+  --pink-light:  #f9a8d4;
+  --pink-dark:   #be185d;
+  --pink-bg:     #fdf2f8;
+  --pink-bg2:    #fce7f3;
+  --bg:          #ffffff;
+  --bg2:         #fafafa;
+  --bg3:         #f5f5f5;
+  --text:        #1a1a2e;
+  --text-mid:    #4b4565;
+  --text-muted:  #9a8fa8;
+  --gold:        #b5813a;
+  --border:      rgba(236,72,153,0.18);
+  --border-soft: rgba(236,72,153,0.09);
+  --shadow:      0 4px 24px rgba(236,72,153,0.08);
+  --shadow-md:   0 8px 40px rgba(236,72,153,0.13);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden;line-height:1.7;}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:#f5f5f5;}
+::-webkit-scrollbar-thumb{background:var(--pink);border-radius:2px;}
+
+/* UTILS */
+.container{max-width:1160px;margin:0 auto;padding:0 24px;}
+.section-label{font-size:11px;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--pink);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.section-label::after{content:'';display:block;width:36px;height:1px;background:var(--pink);opacity:.5;}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:300;line-height:1.1;color:var(--text);margin-bottom:16px;}
+.section-title em{font-style:italic;color:var(--pink);}
+.section-sub{color:var(--text-muted);font-size:.95rem;max-width:460px;line-height:1.85;}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .75s cubic-bezier(.16,1,.3,1);}
+.reveal.visible{opacity:1;transform:none;}
+.d1{transition-delay:.08s;}.d2{transition-delay:.16s;}.d3{transition-delay:.24s;}.d4{transition-delay:.32s;}.d5{transition-delay:.40s;}
+
+/* ── NAVBAR ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:900;transition:all .35s ease;}
+nav.scrolled{background:rgba(255,255,255,.95);backdrop-filter:blur(18px);box-shadow:0 1px 0 rgba(236,72,153,.12),0 4px 20px rgba(0,0,0,.06);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:74px;}
+.nav-logo{text-decoration:none;display:flex;flex-direction:column;line-height:1;}
+.nav-logo-main{font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:600;color:var(--text);letter-spacing:.02em;}
+.nav-logo-sub{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--pink);font-weight:500;}
+.nav-links{display:flex;list-style:none;gap:34px;align-items:center;}
+.nav-links a{color:var(--text-mid);text-decoration:none;font-size:13px;font-weight:400;letter-spacing:.04em;transition:color .25s;}
+.nav-links a:hover{color:var(--pink);}
+.nav-cta{background:var(--pink)!important;color:#fff!important;border:none!important;padding:9px 20px!important;font-size:12px!important;font-weight:600!important;letter-spacing:.07em!important;border-radius:100px!important;cursor:pointer!important;transition:all .25s!important;font-family:'DM Sans',sans-serif!important;text-transform:uppercase!important;}
+.nav-cta:hover{background:var(--pink-dark)!important;box-shadow:0 6px 20px rgba(236,72,153,.35)!important;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none;}
+.hamburger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:all .3s;}
+.mob-menu{display:none;position:fixed;inset:0;background:rgba(255,255,255,.98);z-index:800;flex-direction:column;align-items:center;justify-content:center;gap:30px;}
+.mob-menu.open{display:flex;}
+.mob-menu a{font-family:'Cormorant Garamond',serif;font-size:2.3rem;font-weight:300;color:var(--text);text-decoration:none;transition:color .25s;}
+.mob-menu a:hover{color:var(--pink);}
+.mob-close{position:absolute;top:22px;right:26px;font-size:1.7rem;color:var(--text-muted);cursor:pointer;background:none;border:none;}
+
+/* ── HERO ── */
+#hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#fff 0%,#fdf2f8 55%,#fce7f3 100%);}
+.hero-blob1,.hero-blob2{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;}
+.hero-blob1{width:460px;height:460px;background:rgba(236,72,153,.08);top:-80px;right:-40px;}
+.hero-blob2{width:300px;height:300px;background:rgba(190,24,93,.05);bottom:0;right:28%;}
+.hero-ring{position:absolute;right:-120px;top:50%;transform:translateY(-50%);width:540px;height:540px;border-radius:50%;border:1px solid rgba(236,72,153,.07);animation:spin-slow 40s linear infinite;}
+.hero-ring::before{content:'';position:absolute;inset:50px;border-radius:50%;border:1px solid rgba(236,72,153,.1);}
+@keyframes spin-slow{to{transform:translateY(-50%) rotate(360deg);}}
+.hero-content{position:relative;z-index:2;max-width:620px;padding-top:84px;}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,7vw,4.8rem);font-weight:300;line-height:1.05;color:var(--text);margin-bottom:10px;animation:fadeUp .9s .05s both;}
+.hero-title em{font-style:italic;color:var(--pink);display:block;}
+.hero-title strong{font-weight:600;display:block;}
+.hero-tagline{font-family:'Cormorant Garamond',serif;font-size:clamp(1.05rem,2.5vw,1.4rem);font-weight:300;font-style:italic;color:var(--gold);margin-bottom:18px;animation:fadeUp .9s .15s both;}
+.hero-desc{color:var(--text-mid);font-size:.95rem;line-height:1.9;max-width:450px;margin-bottom:40px;animation:fadeUp .9s .25s both;}
+.hero-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap;animation:fadeUp .9s .35s both;}
+.hero-link{color:var(--text-muted);text-decoration:none;font-size:13px;letter-spacing:.04em;display:flex;align-items:center;gap:7px;transition:color .25s;}
+.hero-link:hover{color:var(--pink);}
+.hero-link svg{transition:transform .25s;}
+.hero-link:hover svg{transform:translateX(4px);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px);}to{opacity:1;transform:none;}}
+
+/* ── MARQUEE ── */
+.marquee-strip{background:var(--pink);overflow:hidden;padding:13px 0;}
+.marquee-track{display:flex;animation:marquee 22s linear infinite;white-space:nowrap;}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.marquee-item{display:inline-flex;align-items:center;gap:14px;padding:0 26px;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.92);}
+.marquee-dot{width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.5);}
+
+/* ── SERVICES ── */
+#services{padding:96px 0;background:var(--bg);}
+.services-header{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end;margin-bottom:52px;}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px;}
+.svc-card{background:#fff;border:1px solid var(--border-soft);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);transition:transform .35s,box-shadow .35s,border-color .35s;}
+.svc-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);border-color:var(--border);}
+.svc-img-wrap{width:100%;aspect-ratio:1/1;overflow:hidden;background:var(--pink-bg);position:relative;}
+.svc-img-wrap img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .5s ease;position:absolute;top:0;left:0;}
+.svc-card:hover .svc-img-wrap img{transform:scale(1.06);}
+.svc-body{padding:22px 24px 26px;}
+.svc-name{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:400;color:var(--text);margin-bottom:7px;}
+.svc-desc{color:var(--text-muted);font-size:.83rem;line-height:1.7;margin-bottom:18px;}
+.svc-footer{display:flex;align-items:center;justify-content:space-between;}
+.svc-price{font-family:'Cormorant Garamond',serif;font-size:1.85rem;font-weight:300;color:var(--pink);}
+.svc-tag{background:var(--pink-bg);border:1px solid rgba(236,72,153,.2);color:var(--pink-dark);font-size:9.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:4px 11px;border-radius:100px;}
+.svc-tag.pop{background:var(--pink-bg2);border-color:rgba(236,72,153,.35);}
+
+/* ── ABOUT ── */
+#about{padding:96px 0;background:var(--pink-bg);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.about-img-wrap{border-radius:22px;overflow:hidden;box-shadow:var(--shadow-md);aspect-ratio:4/3;background:var(--pink-bg2);}
+.about-img-wrap img{width:100%;height:100%;object-fit:cover;display:block;}
+.about-features{display:flex;flex-direction:column;gap:18px;margin-top:28px;}
+.about-feat{display:flex;align-items:flex-start;gap:13px;}
+.about-feat-icon{width:33px;height:33px;border-radius:9px;background:rgba(236,72,153,.1);border:1px solid rgba(236,72,153,.2);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;margin-top:2px;}
+.about-feat-title{font-size:13.5px;font-weight:500;color:var(--text);margin-bottom:3px;}
+.about-feat-text{font-size:12.5px;color:var(--text-muted);line-height:1.65;}
+
+/* ── REVIEWS ── */
+#reviews{padding:96px 0;background:var(--bg);}
+.reviews-header{text-align:center;margin-bottom:56px;}
+.reviews-header .section-label{justify-content:center;}
+.reviews-header .section-label::after{display:none;}
+.reviews-header .section-label::before{content:'';display:block;width:36px;height:1px;background:var(--pink);opacity:.5;}
+.reviews-header .section-sub{margin:0 auto;text-align:center;}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.review-card{background:#fff;border:1px solid var(--border-soft);border-radius:20px;padding:32px 28px;position:relative;overflow:hidden;box-shadow:var(--shadow);transition:transform .35s,box-shadow .35s,border-color .35s;}
+.review-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);border-color:var(--border);}
+.review-card::before{content:'"';font-family:'Cormorant Garamond',serif;font-size:6.5rem;color:var(--pink);opacity:.07;position:absolute;top:-14px;left:16px;line-height:1;pointer-events:none;}
+.review-stars{display:flex;gap:3px;margin-bottom:14px;color:#f59e0b;font-size:13px;}
+.review-text{font-family:'Cormorant Garamond',serif;font-size:1rem;font-style:italic;color:var(--text-mid);line-height:1.85;margin-bottom:22px;}
+.review-author{display:flex;align-items:center;gap:11px;padding-top:18px;border-top:1px solid var(--border-soft);}
+.review-avatar{width:40px;height:40px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--pink-dark),var(--pink));display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:#fff;font-weight:600;}
+.review-name{font-size:13.5px;font-weight:500;color:var(--text);}
+.review-loc{font-size:11.5px;color:var(--text-muted);margin-top:1px;}
+.review-badge{margin-left:auto;background:var(--pink-bg);border:1px solid rgba(236,72,153,.15);color:var(--pink-dark);font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:100px;}
+.rating-summary{text-align:center;margin-top:48px;display:flex;align-items:center;justify-content:center;gap:26px;flex-wrap:wrap;}
+.rating-divider{width:1px;height:26px;background:var(--border-soft);}
+
+/* ── HOURS ── */
+.hours-banner{background:var(--pink-bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:42px 0;}
+.hours-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:22px;}
+.hours-title{font-family:'Cormorant Garamond',serif;font-size:1.65rem;color:var(--text);}
+.hours-grid{display:flex;gap:26px;flex-wrap:wrap;}
+.hours-item{text-align:center;}
+.hours-day{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);margin-bottom:3px;}
+.hours-time{font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--text);}
+.hours-closed{color:var(--text-muted);font-size:.88rem;}
+
+/* ── CONTACT ── */
+#contact{padding:96px 0;background:var(--bg);}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:68px;align-items:start;}
+.contact-info-cards{display:flex;flex-direction:column;gap:13px;margin-top:38px;}
+.cinfo-card{display:flex;align-items:flex-start;gap:13px;background:var(--bg2);border:1px solid var(--border-soft);border-radius:13px;padding:16px 18px;transition:border-color .3s;}
+.cinfo-card:hover{border-color:var(--border);}
+.cinfo-icon{width:36px;height:36px;border-radius:9px;background:var(--pink-bg);border:1px solid rgba(236,72,153,.2);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.cinfo-label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);margin-bottom:2px;}
+.cinfo-val{font-size:13.5px;color:var(--text);}
+.form-card{background:#fff;border:1px solid var(--border-soft);border-radius:20px;padding:38px;box-shadow:var(--shadow);}
+.form-ttl{font-family:'Cormorant Garamond',serif;font-size:1.45rem;color:var(--text);margin-bottom:5px;}
+.form-sub2{font-size:12.5px;color:var(--text-muted);margin-bottom:26px;}
+.form-group{margin-bottom:16px;}
+.form-label{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px;}
+.form-input,.form-textarea{width:100%;background:var(--bg2);border:1px solid var(--border-soft);border-radius:9px;padding:12px 15px;font-family:'DM Sans',sans-serif;font-size:13.5px;color:var(--text);outline:none;transition:border-color .25s,box-shadow .25s;resize:none;}
+.form-input:focus,.form-textarea:focus{border-color:rgba(236,72,153,.4);box-shadow:0 0 0 3px rgba(236,72,153,.07);}
+.form-input::placeholder,.form-textarea::placeholder{color:var(--text-muted);opacity:.5;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:13px;}
+.form-btn{width:100%;background:var(--pink);color:#fff;border:none;padding:14px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;border-radius:9px;cursor:pointer;transition:all .25s;margin-top:5px;}
+.form-btn:hover{background:var(--pink-dark);box-shadow:0 8px 26px rgba(236,72,153,.35);transform:translateY(-2px);}
+
+/* ── FOOTER ── */
+footer{background:#1a0a14;padding:60px 0 26px;}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:42px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.06);margin-bottom:30px;}
+.footer-brand-name{font-family:'Cormorant Garamond',serif;font-size:1.65rem;color:#fff;margin-bottom:3px;}
+.footer-brand-tag{font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--pink-light);margin-bottom:13px;}
+.footer-brand-desc{font-size:12.5px;color:rgba(255,255,255,.43);line-height:1.8;max-width:235px;margin-bottom:22px;}
+.footer-social{display:flex;gap:9px;}
+.footer-social a{width:32px;height:32px;border-radius:7px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.43);text-decoration:none;font-size:13px;transition:all .25s;}
+.footer-social a:hover{background:rgba(236,72,153,.15);border-color:rgba(236,72,153,.3);color:var(--pink-light);}
+.footer-col-title{font-size:10px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:#fff;margin-bottom:16px;}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.footer-links a{color:rgba(255,255,255,.43);text-decoration:none;font-size:12.5px;transition:color .25s;}
+.footer-links a:hover{color:var(--pink-light);}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:13px;}
+.footer-copy{font-size:11.5px;color:rgba(255,255,255,.28);}
+.footer-copy span{color:var(--pink-light);}
+.footer-legal{display:flex;gap:18px;}
+.footer-legal a{font-size:11.5px;color:rgba(255,255,255,.28);text-decoration:none;transition:color .25s;}
+.footer-legal a:hover{color:var(--pink-light);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .services-header{grid-template-columns:1fr;}
+  .about-grid{grid-template-columns:1fr;gap:38px;}
+  .reviews-grid{grid-template-columns:1fr 1fr;}
+  .footer-top{grid-template-columns:1fr 1fr;gap:34px;}
+  .contact-grid{grid-template-columns:1fr;gap:44px;}
+}
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .services-grid{grid-template-columns:1fr 1fr;}
+  .reviews-grid{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr;gap:30px;}
+  .footer-bottom{flex-direction:column;text-align:center;}
+  .hours-inner{flex-direction:column;gap:20px;}
+  .hero-content{padding-top:94px;}
+  .hero-ring{display:none;}
+}
+@media(max-width:540px){
+  .container{padding:0 16px;}
+  .services-grid{grid-template-columns:1fr;}
+  .hero-actions{flex-direction:column;align-items:flex-start;}
+  #services,#about,#reviews,#contact{padding:68px 0;}
+  /* svc-img-wrap uses aspect-ratio:1/1, no height override needed */
+  .review-card{padding:26px 22px;}
+  .form-card{padding:28px 22px;}
+}
+</style>
+</head>
+<body>
+
+<!-- SETMORE -->
+<script id="anywhere_book_now_script" src="https://assets.setmore.com/integration/book-now/live/v1/anywhere-book-now.js"></script>
+
+<!-- MOBILE MENU -->
+<div class="mob-menu" id="mobMenu">
+  <button class="mob-close" id="mobClose">✕</button>
+  <a href="#services" onclick="closeMob()">Services</a>
+  <a href="#about" onclick="closeMob()">About</a>
+  <a href="#reviews" onclick="closeMob()">Reviews</a>
+  <a href="#contact" onclick="closeMob()">Contact</a>
+  <button id="Anywhere_button_iframe" class="anywhere-book-now-button" style="background-color:#ec4899;color:#fff;border:none;padding:13px 30px;font-size:14px;font-weight:600;border-radius:100px;cursor:pointer;margin-top:6px;" data-booking-url="https://glamourspa.setmore.com" data-new-tab="false">Book Now</button>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">
+        <span class="nav-logo-main">Glamour Nails</span>
+        <span class="nav-logo-sub">& Spa — Dallas</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><button id="Anywhere_button_iframe" class="anywhere-book-now-button nav-cta" data-booking-url="https://glamourspa.setmore.com" data-new-tab="false">Book Now</button></li>
+      </ul>
+      <button class="hamburger" id="hamburger" onclick="openMob()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-blob1"></div>
+  <div class="hero-blob2"></div>
+  <div class="hero-ring"></div>
+  <div class="container">
+    <div class="hero-content">
+      <h1 class="hero-title">
+        <em>Professional</em>
+        <strong>Nail Care</strong>
+        in Dallas
+      </h1>
+      <p class="hero-tagline">Where luxury meets artistry</p>
+      <p class="hero-desc">
+        Step into a world of refined elegance at Glamour Nails & Spa —
+        Dallas's premier destination for flawless nails, relaxing treatments,
+        and an experience that leaves you feeling extraordinary.
+      </p>
+      <div class="hero-actions">
+        <button id="Anywhere_button_iframe" class="anywhere-book-now-button" style="background-color:#ec4899;color:#fff;border:none;padding:15px 34px;font-size:14px;font-weight:600;border-radius:100px;cursor:pointer;box-shadow:0 8px 30px rgba(236,72,153,.28);" data-booking-url="https://glamourspa.setmore.com" data-new-tab="false">Book Now</button>
+        <a href="#services" class="hero-link">
+          View Services
+          <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2.5 7.5h10M8 3l4.5 4.5L8 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span class="marquee-item">Luxury Manicures<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Signature Pedicures<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Gel &amp; Acrylic Nails<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Bespoke Nail Art<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Deep Conditioning Treatments<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Luxury Manicures<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Signature Pedicures<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Gel &amp; Acrylic Nails<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Bespoke Nail Art<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Deep Conditioning Treatments<span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="services-header">
+      <div>
+        <div class="section-label reveal">Our Services</div>
+        <h2 class="section-title reveal d1">Crafted for <em>perfection</em></h2>
+      </div>
+      <p class="section-sub reveal d2">Every service is performed by our highly-trained nail artists using premium salon-grade products. Your nails deserve nothing less.</p>
+    </div>
+
+    <div class="services-grid">
+      <!-- Manicure -->
+      <div class="svc-card reveal d1">
+        <div class="svc-img-wrap">
+          <img src="https://i.ibb.co/V0pJCzXd/Screenshot-2026-05-20-001844.png" alt="Classic Manicure" loading="lazy">
+        </div>
+        <div class="svc-body">
+          <div class="svc-name">Classic Manicure</div>
+          <div class="svc-desc">Precision shaping, cuticle care, hydrating hand massage, and a flawless polish application that lasts.</div>
+          <div class="svc-footer">
+            <div class="svc-price">$25</div>
+            <span class="svc-tag">45 min</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pedicure -->
+      <div class="svc-card reveal d2">
+        <div class="svc-img-wrap">
+          <img src="https://i.ibb.co/SD8y1FyM/Screenshot-2026-05-20-001934.png" alt="Luxury Pedicure" loading="lazy">
+        </div>
+        <div class="svc-body">
+          <div class="svc-name">Luxury Pedicure</div>
+          <div class="svc-desc">A revitalizing foot soak, exfoliation, callus treatment, and relaxing leg massage with your choice of polish.</div>
+          <div class="svc-footer">
+            <div class="svc-price">$35</div>
+            <span class="svc-tag">60 min</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gel Nails -->
+      <div class="svc-card reveal d3">
+        <div class="svc-img-wrap">
+          <img src="https://i.ibb.co/5XWF0J93/Screenshot-2026-05-20-001752.png" alt="Gel Nails" loading="lazy">
+        </div>
+        <div class="svc-body">
+          <div class="svc-name">Gel Nails</div>
+          <div class="svc-desc">Long-lasting, chip-resistant gel formula that keeps your nails looking freshly done for up to three weeks.</div>
+          <div class="svc-footer">
+            <div class="svc-price">$45</div>
+            <span class="svc-tag pop">Most Popular</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nail Art -->
+      <div class="svc-card reveal d1">
+        <div class="svc-img-wrap">
+          <img src="https://theblanchebeauty.com/cdn/shop/files/nail_design.png?v=1733040432&width=600" alt="Nail Art" loading="lazy">
+        </div>
+        <div class="svc-body">
+          <div class="svc-name">Nail Art</div>
+          <div class="svc-desc">From delicate florals to bold geometric designs — our artists transform your nails into miniature masterpieces.</div>
+          <div class="svc-footer">
+            <div class="svc-price">$55</div>
+            <span class="svc-tag">Custom</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full Set Acrylic -->
+      <div class="svc-card reveal d2">
+        <div class="svc-img-wrap">
+          <img src="https://i.ibb.co/v6BTYng6/Screenshot-2026-05-20-002638.png" alt="Full Set Acrylic" loading="lazy">
+        </div>
+        <div class="svc-body">
+          <div class="svc-name">Full Set Acrylic</div>
+          <div class="svc-desc">Sculpted acrylic extensions crafted to your desired length and shape, finished with your choice of color or art.</div>
+          <div class="svc-footer">
+            <div class="svc-price">$65</div>
+            <span class="svc-tag">90 min</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:44px;" class="reveal d3">
+      <button id="Anywhere_button_iframe" class="anywhere-book-now-button" style="background-color:#ec4899;color:#fff;border:none;padding:14px 34px;font-size:14px;font-weight:600;border-radius:100px;cursor:pointer;" data-booking-url="https://glamourspa.setmore.com" data-new-tab="false">Book Now</button>
+      <p style="color:var(--text-muted);font-size:12px;margin-top:12px;letter-spacing:.04em;">No booking fees · Walk-ins welcome · Gift cards available</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <!-- Image -->
+      <div class="about-img-wrap reveal d1">
+        <img src="https://i.ibb.co/XwD3Dmq/Screenshot-2026-05-20-004019.png" alt="Glamour Nails & Spa" loading="lazy">
+      </div>
+      <!-- Text -->
+      <div class="reveal d2">
+        <div class="section-label">Our Story</div>
+        <h2 class="section-title">Where beauty <em>becomes</em> an art</h2>
+        <p class="section-sub" style="margin-bottom:8px;">
+          Founded in 2016, Glamour Nails & Spa has been Dallas's hidden gem for those who demand the finest in nail care — a moment of pure indulgence crafted just for you.
+        </p>
+        <div class="about-features">
+          <div class="about-feat">
+            <div class="about-feat-icon">🏆</div>
+            <div>
+              <div class="about-feat-title">Award-Winning Artists</div>
+              <div class="about-feat-text">Certified technicians among the most decorated in the DFW area.</div>
+            </div>
+          </div>
+          <div class="about-feat">
+            <div class="about-feat-icon">🌿</div>
+            <div>
+              <div class="about-feat-title">Premium, Safe Products</div>
+              <div class="about-feat-text">9-free polishes and hospital-grade sterilized tools — always.</div>
+            </div>
+          </div>
+          <div class="about-feat">
+            <div class="about-feat-icon">💖</div>
+            <div>
+              <div class="about-feat-title">Personalized Experience</div>
+              <div class="about-feat-text">We take the time to understand exactly what you want and exceed expectations every visit.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="container">
+    <div class="reviews-header">
+      <div class="section-label reveal">Testimonials</div>
+      <h2 class="section-title reveal d1">Loved by <em>Dallas</em></h2>
+      <p class="section-sub reveal d2">Don't take our word for it — here's what our clients say about the Glamour experience.</p>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="review-card reveal d1">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"I've been to nail salons all over Dallas and Glamour Nails is on another level. The atmosphere is gorgeous, the staff are warm and professional, and my gel nails lasted a full three weeks without a single chip. This is my forever salon."</p>
+        <div class="review-author">
+          <div class="review-avatar">A</div>
+          <div><div class="review-name">Ashley M.</div><div class="review-loc">Uptown, Dallas TX</div></div>
+          <span class="review-badge">Verified</span>
+        </div>
+      </div>
+      <div class="review-card reveal d2">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"I came in for nail art for my sister's wedding and left feeling like a queen. The detail work on the florals was absolutely stunning — every single guest asked about my nails. The team here is genuinely talented and so kind."</p>
+        <div class="review-author">
+          <div class="review-avatar">J</div>
+          <div><div class="review-name">Jessica T.</div><div class="review-loc">Preston Hollow, Dallas TX</div></div>
+          <span class="review-badge">Verified</span>
+        </div>
+      </div>
+      <div class="review-card reveal d3">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"As someone very particular about cleanliness, I was blown away by how spotless this salon is. The pedicure was the most relaxing 60 minutes of my week. The hot stone massage is worth every penny. Absolute perfection."</p>
+        <div class="review-author">
+          <div class="review-avatar">R</div>
+          <div><div class="review-name">Rachel B.</div><div class="review-loc">Highland Park, Dallas TX</div></div>
+          <span class="review-badge">Verified</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rating-summary reveal d2">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span style="color:#f59e0b;font-size:19px;">★★★★★</span>
+        <span style="font-family:'Cormorant Garamond',serif;font-size:1.45rem;color:var(--text);">4.9</span>
+        <span style="font-size:12px;color:var(--text-muted);">/ 5.0</span>
+      </div>
+      <div class="rating-divider"></div>
+      <span style="font-size:12.5px;color:var(--text-muted);">Based on 340+ reviews on Google &amp; Yelp</span>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS -->
+<div class="hours-banner">
+  <div class="container">
+    <div class="hours-inner">
+      <div>
+        <div class="section-label" style="margin-bottom:5px;">Hours</div>
+        <div class="hours-title">Open <em style="font-style:italic;color:var(--pink);">6 days</em> a week</div>
+      </div>
+      <div class="hours-grid">
+        <div class="hours-item"><div class="hours-day">Mon – Fri</div><div class="hours-time">9:00 AM – 8:00 PM</div></div>
+        <div class="hours-item"><div class="hours-day">Saturday</div><div class="hours-time">9:00 AM – 7:00 PM</div></div>
+        <div class="hours-item"><div class="hours-day">Sunday</div><div class="hours-time hours-closed">Closed</div></div>
+      </div>
+      <button id="Anywhere_button_iframe" class="anywhere-book-now-button" style="background-color:#ec4899;color:#fff;border:none;padding:12px 24px;font-size:13px;font-weight:600;border-radius:100px;cursor:pointer;" data-booking-url="https://glamourspa.setmore.com" data-new-tab="false">Book Now</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <div class="section-label reveal">Get In Touch</div>
+        <h2 class="section-title reveal d1">Visit us in <em>Dallas</em></h2>
+        <p class="section-sub reveal d2">We'd love to see you. Walk in or book your appointment and let us take care of the rest.</p>
+        <div class="contact-info-cards">
+          <div class="cinfo-card reveal d2">
+            <div class="cinfo-icon">📍</div>
+            <div><div class="cinfo-label">Address</div><div class="cinfo-val">4821 Oak Lawn Ave, Suite 110<br>Dallas, TX 75219</div></div>
+          </div>
+          <div class="cinfo-card reveal d3">
+            <div class="cinfo-icon">📞</div>
+            <div><div class="cinfo-label">Phone</div><div class="cinfo-val">(214) 555-0182</div></div>
+          </div>
+          <div class="cinfo-card reveal d4">
+            <div class="cinfo-icon">✉️</div>
+            <div><div class="cinfo-label">Email</div><div class="cinfo-val">hello@glamournailsdallas.com</div></div>
+          </div>
+          <div class="cinfo-card reveal d5">
+            <div class="cinfo-icon">🚗</div>
+            <div><div class="cinfo-label">Parking</div><div class="cinfo-val">Free parking in the building lot</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal d2">
+        <div class="form-card">
+          <div class="form-ttl">Send Us a Message</div>
+          <div class="form-sub2">We'll get back to you within 24 hours.</div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">First Name</label><input class="form-input" type="text" placeholder="Jane"></div>
+            <div class="form-group"><label class="form-label">Last Name</label><input class="form-input" type="text" placeholder="Smith"></div>
+          </div>
+          <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="jane@email.com"></div>
+          <div class="form-group"><label class="form-label">Phone</label><input class="form-input" type="tel" placeholder="(214) 555-0000"></div>
+          <div class="form-group"><label class="form-label">Message</label><textarea class="form-textarea" rows="4" placeholder="Tell us about the service you're interested in..."></textarea></div>
+          <button class="form-btn" id="sendBtn">Send Message</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-name">Glamour Nails</div>
+        <div class="footer-brand-tag">&amp; Spa — Est. 2016</div>
+        <p class="footer-brand-desc">Dallas's premier destination for luxury nail care and spa treatments. Elevating beauty one appointment at a time.</p>
+        <div class="footer-social">
+          <a href="#" title="Instagram"><svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+          <a href="#" title="Facebook"><svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+          <a href="#" title="TikTok"><svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Services</div>
+        <ul class="footer-links">
+          <li><a href="#services">Classic Manicure</a></li>
+          <li><a href="#services">Luxury Pedicure</a></li>
+          <li><a href="#services">Gel Nails</a></li>
+          <li><a href="#services">Nail Art</a></li>
+          <li><a href="#services">Full Set Acrylic</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Salon</div>
+        <ul class="footer-links">
+          <li><a href="#about">Our Story</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#">Gift Cards</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Visit Us</div>
+        <p style="font-size:12.5px;color:rgba(255,255,255,.43);line-height:1.8;margin-bottom:13px;">4821 Oak Lawn Ave<br>Suite 110<br>Dallas, TX 75219</p>
+        <p style="font-size:12.5px;color:rgba(255,255,255,.43);line-height:1.8;margin-bottom:20px;"><strong style="color:#fff;font-weight:500;">(214) 555-0182</strong><br>hello@glamournailsdallas.com</p>
+        <button id="Anywhere_button_iframe" class="anywhere-book-now-button" style="background-color:#ec4899;color:#fff;border:none;padding:9px 20px;font-size:12px;font-weight:600;border-radius:100px;cursor:pointer;" data-booking-url="https://glamourspa.setmore.com" data-new-tab="false">Book Now</button>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2024 <span>Glamour Nails &amp; Spa</span>. All rights reserved. Dallas, Texas.</p>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Accessibility</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const navbar=document.getElementById('navbar');
+  window.addEventListener('scroll',()=>navbar.classList.toggle('scrolled',scrollY>50));
+
+  const ro=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');ro.unobserve(e.target);}});
+  },{threshold:.1,rootMargin:'0px 0px -30px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+  function openMob(){document.getElementById('mobMenu').classList.add('open');document.body.style.overflow='hidden';}
+  function closeMob(){document.getElementById('mobMenu').classList.remove('open');document.body.style.overflow='';}
+  document.getElementById('mobClose').onclick=closeMob;
+
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',e=>{
+      const t=document.querySelector(a.getAttribute('href'));
+      if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}
+    });
+  });
+
+  document.getElementById('sendBtn').addEventListener('click',function(){
+    this.textContent='✓ Message Sent!';this.style.background='#16a34a';
+    setTimeout(()=>{this.textContent='Send Message';this.style.background='';},3000);
+  });
+</script>
+</body>
+</html>
